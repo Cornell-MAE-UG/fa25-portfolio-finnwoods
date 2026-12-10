@@ -10,7 +10,8 @@ image: /assets/images/final_stress.png
 
 # Hand Calculations
 Given the initial design with the following properties: 
-<small>
+
+<sub>
 name = 'M42 Steel'; % material name
 
 M = 600; % max torque (in-lbf)
@@ -94,7 +95,7 @@ fprintf('mass: %.2f\n', mass);
 materialCost = mass*cost;
 
 fprintf('material cost: %.2f\n', materialCost);
-</small>
+</sub>
 
 This results in a bending stress of 35.6ksi, a strength factor of safety of 10.41, a deflection of 0.42 in at the tip, a fracture factor of safety of 1.06, fatigue factor of safety of 4.22, a mass of 1.04kg, and a material cost of 6.26 dollars. This design is not sufficient as the deflection is less than one inch, and the factor of safety against fracture is less than 2.
 
