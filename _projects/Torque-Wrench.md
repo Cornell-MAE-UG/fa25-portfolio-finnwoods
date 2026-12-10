@@ -1,3 +1,11 @@
+---
+layout: project
+title: Torque Wrench
+description: designing a torque wrench
+technologies: 
+image: /assets/images/Quarter_car_model.png
+---
+
 ## Baseline Design 
 
 # Hand Calculations
