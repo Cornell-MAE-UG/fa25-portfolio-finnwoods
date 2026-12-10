@@ -1,11 +1,3 @@
----
-layout: project
-title: Torque Wrennch Design
-description: designing a torque wrench
-technologies: 
-image: /assets/images/Quarter_car_model.png
----
-
 ## Baseline Design 
 
 # Hand Calculations
@@ -66,14 +58,14 @@ With stress concentration: max=64ksi. Away from stress concentration max=36ksi
 
 Maximum deflection: 0.45in
 
-## Questions
+# Questions
 The maximum normal stress occurred right at the edge of the fixed boundary condition with a value of 64 ksi, however this is due to a stress concentration which we didn’t account for in the hand calculations. If we instead take the normal stress slightly farther from the stress concentration we can find a value of 36 ksi. This is very close to our hand calculation. The percent error is 36217 psi - 35555psi35555psi100%=1.9%. 
 
 
 The maximum deflection predicted by ansys is 0.45 inches. This is also reasonably close to the predicted deflection from the hand calculations. The percent error is 0.45in - 0.42in0.42in100%=7.13%. This value is larger than the hand calculations by a reasonable amount, however, the hand calculations ignored the rotation of the last 0.1in of the driver which would increase the deflection of the handle tip so this result makes sense. 
 
 
- ## My Design
+## My Design
 1.)
 
 L=23 in, h=0.45in, b =0.45in 
@@ -81,4 +73,33 @@ L=23 in, h=0.45in, b =0.45in
 2.)
 I choose to make my wrench out of low alloy steel, AISI 6150 normalized. It has a Young’s modulus of 30*106 psi, Poisson's ratio of 0.29, yield strength of 88 ksi, a fracture toughness of 80 ksiin, and a fatigue strength of 80 ksi for 105 cycles. It also has a density of 0.284 lbs/in3, a cost of 0.60$/lb, has acceptable fresh water resistance, moderate machinability, and is recyclable. 
 
-3.) A fixed boundary condition was applied to the four sides of the driver (on the flat surface not the fillet). On the end of the handle a shear force was applied to the whole surface 
+3.)
+ A fixed boundary condition was applied to the four sides of the driver (on the flat surface not the fillet). On the end of the handle a shear force distributing 600 lb-in / 23in = 26.1 lbs was applied to the whole surface in the negative z-direction.
+
+
+
+4.)
+
+With stress concentration max=54 ksi, Away from stress concentration max=36 ksi.
+
+
+5.)
+
+This design achieved a maximum deflection of 1.08 in, this is greater than the required deflection.
+
+The maximum normal stress is 36ksi, so given the previously described material properties this gives a strength factor of safety of 2.44, a fracture factor of safety of 5.10, and a fatigue factor of safety of 2.22. These are all greater than the required factors of safety. 
+
+6.)
+The expected mass is 1.35lbs, with a cost of 0.79$. The material is recyclable, has moderate machinability, and acceptable fresh water resistance. 
+
+Reflection
+
+1.)
+If you are going to manufacture and sell this torque wrench you would also need to consider the cost associated with manufacturing as well as distribution costs. You would want to consider the emitted CO2 associated with making your product. You would want to consider the ratio of yield factor of safety to fracture factor of safety. If someone is using your product and it breaks you would rather have the metal simply bend rather than violently snap and potentially cause injury. 
+
+2.)
+To fully design this torque wrench I would need to know the feasibility and cost associated with making the torque wrench shape from a variety of different methods. I would also need to know how much initial investment may be required to get machines that can manufacture my torque wrench or find a different manufacturer and pay a slightly increased price of prediction. This torque wrench seems rather long (23in) so it would also be useful to have data on what lengths customers prefer in a torque wrench. 
+
+3.) To find a lot of this information I would need to talk to many professionals in the field. I have never done large scale manufacturing, but there may be some methods that are much more feasible than others which people who have experience will likely already know. I could also look at the designs of other companies to compare different techniques used in the industry. 
+
+4.) Lifelong learning is really important for engineers because while they may be a closed form solution to the stress in an object there are limitless possibilities for design. The best way to get better at designing things is to design things and talk with others about their designs. I think that early on in my career I will have a lot of learning to do and that learning will slowly decrease over time as I have more knowledge but it will never fully stop.  
