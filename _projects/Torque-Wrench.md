@@ -10,7 +10,7 @@ image: /assets/images/final_stress.png
 
 # Hand Calculations
 Given the initial design with the following properties: 
-
+<small>
 name = 'M42 Steel'; % material name
 
 M = 600; % max torque (in-lbf)
@@ -94,7 +94,7 @@ fprintf('mass: %.2f\n', mass);
 materialCost = mass*cost;
 
 fprintf('material cost: %.2f\n', materialCost);
-
+</small>
 
 This results in a bending stress of 35.6ksi, a strength factor of safety of 10.41, a deflection of 0.42 in at the tip, a fracture factor of safety of 1.06, fatigue factor of safety of 4.22, a mass of 1.04kg, and a material cost of 6.26 dollars. This design is not sufficient as the deflection is less than one inch, and the factor of safety against fracture is less than 2.
 
@@ -118,13 +118,16 @@ The maximum deflection predicted by ansys is 0.45 inches. This is also reasonabl
 
 ## My Design
 1.)
+
 <img src="{{ "/assets/images/cad_and_dimentions.png" | relative_url }}" width="80%" alt="cad and dimentions">
 L=23 in, h=0.45in, b =0.45in 
 
 2.)
+
 I choose to make my wrench out of low alloy steel, AISI 6150 normalized. It has a Young’s modulus of 30*106 psi, Poisson's ratio of 0.29, yield strength of 88 ksi, a fracture toughness of 80 ksi-in, and a fatigue strength of 80 ksi for 105 cycles. It also has a density of 0.284 lbs/in3, a cost of 0.60$/lb, has acceptable fresh water resistance, moderate machinability, and is recyclable. 
 
 3.)
+
  A fixed boundary condition was applied to the four sides of the driver (on the flat surface not the fillet). On the end of the handle a shear force distributing 600 lb-in / 23in = 26.1 lbs was applied to the whole surface in the negative z-direction.
 <img src="{{ "/assets/images/fixed_bc.png" | relative_url }}" width="80%" alt="Baseline design stress">
 <img src="{{ "/assets/images/load_bc.png" | relative_url }}" width="80%" alt="Baseline design stress">
@@ -148,11 +151,17 @@ The expected mass is 1.35lbs, with a cost of 0.79$. The material is recyclable, 
 ## Reflection
 
 1.)
+
 If you are going to manufacture and sell this torque wrench you would also need to consider the cost associated with manufacturing as well as distribution costs. You would want to consider the emitted CO2 associated with making your product. You would want to consider the ratio of yield factor of safety to fracture factor of safety. If someone is using your product and it breaks you would rather have the metal simply bend rather than violently snap and potentially cause injury. 
 
 2.)
+
 To fully design this torque wrench I would need to know the feasibility and cost associated with making the torque wrench shape from a variety of different methods. I would also need to know how much initial investment may be required to get machines that can manufacture my torque wrench or find a different manufacturer and pay a slightly increased price of prediction. This torque wrench seems rather long (23in) so it would also be useful to have data on what lengths customers prefer in a torque wrench. 
 
-3.) To find a lot of this information I would need to talk to many professionals in the field. I have never done large scale manufacturing, but there may be some methods that are much more feasible than others which people who have experience will likely already know. I could also look at the designs of other companies to compare different techniques used in the industry. 
+3.) 
 
-4.) Lifelong learning is really important for engineers because while they may be a closed form solution to the stress in an object there are limitless possibilities for design. The best way to get better at designing things is to design things and talk with others about their designs. I think that early on in my career I will have a lot of learning to do and that learning will slowly decrease over time as I have more knowledge but it will never fully stop.  
+To find a lot of this information I would need to talk to many professionals in the field. I have never done large scale manufacturing, but there may be some methods that are much more feasible than others which people who have experience will likely already know. I could also look at the designs of other companies to compare different techniques used in the industry. 
+
+4.) 
+
+Lifelong learning is really important for engineers because while they may be a closed form solution to the stress in an object there are limitless possibilities for design. The best way to get better at designing things is to design things and talk with others about their designs. I think that early on in my career I will have a lot of learning to do and that learning will slowly decrease over time as I have more knowledge but it will never fully stop.  
