@@ -3,7 +3,7 @@ layout: project
 title: Torque Wrench
 description: designing a torque wrench
 technologies: 
-image: /assets/images/Quarter_car_model.png
+image: /assets/images/final_stress.png
 ---
 
 ## Baseline Design 
@@ -103,15 +103,17 @@ This results in a bending stress of 35.6ksi, a strength factor of safety of 10.4
 ## Ansys FEM Calculations
 
 With stress concentration: max=64ksi. Away from stress concentration max=36ksi
-<img src="{{ "/assets/images/initial-deflrection.png" | relative_url }}" width="80%" alt="baseline deflection">
+<img src="{{ "/assets/images/initial_deflrection.png" | relative_url }}" width="80%" alt="baseline deflection">
 
-Maximum deflection: 0.45in
+Maximum deflection: 0.45in  
 
 # Questions
-The maximum normal stress occurred right at the edge of the fixed boundary condition with a value of 64 ksi, however this is due to a stress concentration which we didn’t account for in the hand calculations. If we instead take the normal stress slightly farther from the stress concentration we can find a value of 36 ksi. This is very close to our hand calculation. The percent error is (36217 psi - 35555psi)/35555psi * 100%=1.9%. 
+The maximum normal stress occurred right at the edge of the fixed boundary condition with a value of 64 ksi, however this is due to a stress concentration which we didn’t account for in the hand calculations. If we instead take the normal stress slightly farther from the stress concentration we can find a value of 36 ksi. This is very close to our hand calculation. The percent error is 
+
+(36217 psi - 35555psi)/35555psi * 100%=1.9%. 
 
 
-The maximum deflection predicted by ansys is 0.45 inches. This is also reasonably close to the predicted deflection from the hand calculations. The percent error is 0.45in - 0.42in0.42in100%=7.13%. This value is larger than the hand calculations by a reasonable amount, however, the hand calculations ignored the rotation of the last 0.1in of the driver which would increase the deflection of the handle tip so this result makes sense. 
+The maximum deflection predicted by ansys is 0.45 inches. This is also reasonably close to the predicted deflection from the hand calculations. The percent error is (0.45in - 0.42in)/0.42in *100% =7.13%. This value is larger than the hand calculations by a reasonable amount, however, the hand calculations ignored the rotation of the last 0.1in of the driver which would increase the deflection of the handle tip so this result makes sense. 
 
 
 ## My Design
@@ -120,7 +122,7 @@ The maximum deflection predicted by ansys is 0.45 inches. This is also reasonabl
 L=23 in, h=0.45in, b =0.45in 
 
 2.)
-I choose to make my wrench out of low alloy steel, AISI 6150 normalized. It has a Young’s modulus of 30*106 psi, Poisson's ratio of 0.29, yield strength of 88 ksi, a fracture toughness of 80 ksiin, and a fatigue strength of 80 ksi for 105 cycles. It also has a density of 0.284 lbs/in3, a cost of 0.60$/lb, has acceptable fresh water resistance, moderate machinability, and is recyclable. 
+I choose to make my wrench out of low alloy steel, AISI 6150 normalized. It has a Young’s modulus of 30*106 psi, Poisson's ratio of 0.29, yield strength of 88 ksi, a fracture toughness of 80 ksi-in, and a fatigue strength of 80 ksi for 105 cycles. It also has a density of 0.284 lbs/in3, a cost of 0.60$/lb, has acceptable fresh water resistance, moderate machinability, and is recyclable. 
 
 3.)
  A fixed boundary condition was applied to the four sides of the driver (on the flat surface not the fillet). On the end of the handle a shear force distributing 600 lb-in / 23in = 26.1 lbs was applied to the whole surface in the negative z-direction.
@@ -133,12 +135,14 @@ With stress concentration max=54 ksi, Away from stress concentration max=36 ksi.
 <img src="{{ "/assets/images/final_stress.png" | relative_url }}" width="80%" alt="Baseline design stress">
 
 5.)
+
 <img src="{{ "/assets/images/final_deflection.png" | relative_url }}" width="80%" alt="Baseline design stress">
 This design achieved a maximum deflection of 1.08 in, this is greater than the required deflection.
 
 The maximum normal stress is 36ksi, so given the previously described material properties this gives a strength factor of safety of 2.44, a fracture factor of safety of 5.10, and a fatigue factor of safety of 2.22. These are all greater than the required factors of safety. 
 
 6.)
+
 The expected mass is 1.35lbs, with a cost of 0.79$. The material is recyclable, has moderate machinability, and acceptable fresh water resistance. 
 
 ## Reflection
