@@ -72,17 +72,30 @@ Note: these numbers use Daniel's first set of values. The final values in the Se
 
 ## Active System Analysis
 To analyse this system we can first conduct a force balance on each mass which results in the following equations.
-m2x2+b(x2-x1)+k2(x2-x1)=f
-m1x1-b(x2-x1)-k2(x2-x1)+k1(x1-g)=f
+
+<img src="{{ "/assets/images/systems_final/equations_1.png" | relative_url }}" width="80%" alt=" ">
+
 We can then take the laplace transform of these time dependent equations to get the following equations.
-(m2s2+bs+k2)X2(s)+(m1s2+bs+(k1+k2)X1(s)=F(S)
--(bs+k2)X2(s)+(m1s2+bs+k1+k2)X1(s)=(k1)𝒢(s)-F(s)
+
+<img src="{{ "/assets/images/systems_final/equations_2.png" | relative_url }}" width="80%" alt=" ">
+
 Combining these two equations we can get several transfer functions under different conditions.
-With no road input: Gx2,f=m1s^2+k1m1m2s4+(m2b+m1b)s3+(m2[k1+k2]+m1k2)s2+(bk1)s+k1k2
-Gx2-x1,f=(m1+m2)s2+k1m1m2s4+(m2b+m1b)s3+(m2[k1+k2]+m1k2)s2+(bk1)s+k1k2
-With no force: Gx2,g=(k1b)s+k1k2m1m2s4+(m2b+m1b)s3+(m2[k1+k2]+m1k2)s2+(bk1)s+k1k2
-Using a pid controller on the change in height of the driver we can take f=kpx2+kix2dt+kddx2dt. And we can get the most relevant transfer function
-Gx2,g=(k1b)s+k1k2m1m2s4+(m2b+m1b)s3+(m2[k1+k2]+m1k2)s2+(bk1)s+k1k2 + (kp+ki/s +kds)(m1s2+k1)
+With no road input:
+
+<img src="{{ "/assets/images/systems_final/equations_3.png" | relative_url }}" width="80%" alt=" ">
+
+With no force: 
+
+<img src="{{ "/assets/images/systems_final/equations_4.png" | relative_url }}" width="80%" alt=" ">
+
+Using a pid controller on the change in height of the driver we can take 
+
+<img src="{{ "/assets/images/systems_final/equations_5.png" | relative_url }}" width="80%" alt=" ">
+
+And we can get the most relevant transfer function
+
+<img src="{{ "/assets/images/systems_final/equations_6.png" | relative_url }}" width="80%" alt=" ">
+
 To plot the transfer function, we need the values of kp, ki, and kd, which we get from tuning. For tuning, we can optimize for the worst case scenario from the passive system, where the excitation frequency is 9 rad/s. A matlab simulation shows that without any control is shown where the grey line is the road and the blue line is x2.
                      
 <img src="{{ "/assets/images/systems_final/figure_5.png" | relative_url }}" width="80%" alt=" ">
