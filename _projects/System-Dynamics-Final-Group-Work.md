@@ -15,6 +15,7 @@ We are modeling a quarter car suspension system that includes two masses (the qu
 
 
 <img src="{{ "/assets/images/systems_final/figure_1.png" | relative_url }}" width="80%" alt=" ">
+
 Figure 1. Model of quarter car suspension system
 
 The driver’s or car’s position is shown as x2, the wheels position is shown as x1, and the ground disturbance is shown as g. 
@@ -41,6 +42,7 @@ For my part, I looked at how the car responds to bumps with only the stock (pass
 
 
 <img src="{{ "/assets/images/systems_final/figure_2.png" | relative_url }}" width="80%" alt=" ">
+
 Figure 2. Parameter values for the passive model (from Daniel's research).
 
 
@@ -52,6 +54,7 @@ Next, I did a force balance on the two masses and turned it into a transfer func
 
 
 <img src="{{ "/assets/images/systems_final/figure_3.png" | relative_url }}" width="80%" alt=" ">
+
 Figure 3. Equations of motion, transfer function, zero and poles (left); Bode form, peak and worst speed (right).
 
 
